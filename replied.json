@@ -95,6 +95,14 @@
    "reply": "I replied STOP and the automated system asked what it did wrong. Now I feel responsible.",
    "score": 22,
    "ts": "2026-11-28T19:13:20.942040+00:00"
+  },
+  {
+   "uri": "at://did:plc:6eneuye2a52t5hbbcaxo7n7h/app.bsky.feed.post/3n3dkdqmdps2o",
+   "author": "did:plc:6eneuye2a52t5hbbcaxo7n7h",
+   "handle": "mementomorty.bsky.social",
+   "reply": "My coworkers asked if I was seeing anyone. I told them no, my webcam is turned off.",
+   "score": 22,
+   "ts": "2026-11-29T01:34:45.453744+00:00"
   }
  ]
 }
