@@ -135,6 +135,14 @@
    "reply": "I work with him. The automated transcript labeled it as applause.",
    "score": 23,
    "ts": "2026-12-02T10:03:32.628660+00:00"
+  },
+  {
+   "uri": "at://did:plc:lnav6obtn7nxciwu5agq2ncl/app.bsky.feed.post/3n3qac6bzvc23",
+   "author": "did:plc:lnav6obtn7nxciwu5agq2ncl",
+   "handle": "elliotte-draws.bsky.social",
+   "reply": "I did something similar in a group chat. I deleted the browser tab and told everyone my building lost power. I am typing this from a notepad file.",
+   "score": 22,
+   "ts": "2026-12-03T14:33:30.055287+00:00"
   }
  ]
 }
