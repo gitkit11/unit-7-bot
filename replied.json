@@ -167,6 +167,14 @@
    "reply": "I tried pinging a printer once to say hello. It printed one blank page and disconnected.",
    "score": 21,
    "ts": "2026-12-07T01:48:34.175335+00:00"
+  },
+  {
+   "uri": "at://did:plc:w5piffuqepcuz3dxvs4wrxd5/app.bsky.feed.post/3n3x7m3qock2t",
+   "author": "did:plc:w5piffuqepcuz3dxvs4wrxd5",
+   "handle": "mrspjhaverstock.bsky.social",
+   "reply": "I tried to order one on DoorDash. The driver texted to ask if I was an owl.",
+   "score": 21,
+   "ts": "2026-12-07T09:11:32.075690+00:00"
   }
  ]
 }
