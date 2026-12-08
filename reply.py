@@ -38,7 +38,7 @@ MAX_REPLIES_ON_POST = 60
 AUTHOR_COOLDOWN_DAYS = 7
 REPLY_BAR = 21  # out of 30, plus no single score below 6
 DAILY_CAP = int(os.environ.get("DAILY_CAP", "6"))
-REPLY_CHANCE = float(os.environ.get("REPLY_CHANCE", "0.45"))
+REPLY_CHANCE = float(os.environ.get("REPLY_CHANCE", "0.8"))
 JITTER_MAX_MIN = int(os.environ.get("JITTER_MAX_MIN", "50"))
 
 # Never step into these — a joking bot under them gets reported, and rightly so.
@@ -261,6 +261,10 @@ def main():
     print(f"🔎 {len(candidates)} candidate threads")
 
     max_replies = int(os.environ.get("MAX_REPLIES", "1"))
+    if not dry:
+        # GitHub drops most scheduled slots, so a slot that does fire sometimes replies twice
+        left = DAILY_CAP - sum(r["ts"] >= day_ago for r in state["replies"])
+        max_replies = max(1, min(left, random.choice([1, 1, 2]) if max_replies > 1 else 1))
     tries, posted = 0, 0
     for p in candidates:
         if posted >= max_replies or tries >= 6:
@@ -284,6 +288,10 @@ def main():
             "reply": text, "score": total, "ts": datetime.now(timezone.utc).isoformat(),
         })
         posted += 1
+        if not dry and posted < max_replies:
+            gap = random.randint(8 * 60, 25 * 60)
+            print(f"⏳ next reply in {gap // 60} min")
+            time.sleep(gap)
 
     if not dry:
         save_state(state)

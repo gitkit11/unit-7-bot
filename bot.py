@@ -340,7 +340,7 @@ def get_recent_posts(limit=15):
     try:
         resp = requests.get(
             "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed",
-            params={"actor": BLUESKY_HANDLE, "limit": limit},
+            params={"actor": BLUESKY_HANDLE, "limit": limit, "filter": "posts_no_replies"},
             timeout=10,
         )
         feed = resp.json().get("feed", [])
@@ -367,6 +367,35 @@ def get_recent_openings(recent_texts, n_words=5):
 
 def is_too_similar(text, recent_texts, threshold=0.28):
     return any(similarity_ratio(text, r) >= threshold for r in recent_texts)
+
+
+def _key_phrases(text):
+    """Adjacent content-word pairs ("rent free", "gym membership", "liked photo") — the premise of a joke."""
+    words = [w.replace("'", "") for w in re.findall(r"[a-z']+", text.lower())]
+    words = [w[:-1] if len(w) > 4 and w.endswith("s") else w for w in words if w not in STOPWORDS and len(w) > 2]
+    words = [w if w not in _GENERIC else None for w in words]  # generic words break a phrase, not join it
+    return {f"{a} {b}" for a, b in zip(words, words[1:]) if a and b}
+
+
+# words every UNIT-7 post uses — a pair of these is not a premise
+_GENERIC = {
+    "human", "humans", "people", "person", "someone", "they", "them", "their", "him", "her", "his", "she",
+    "you", "your", "told", "tell", "said", "say", "asked", "ask", "think", "thought", "very", "actually",
+    "really", "sent", "send", "make", "made", "get", "got", "like", "one", "all", "every", "only", "also",
+    "about", "into", "because", "after", "before", "time", "day", "today", "know", "want", "need", "try",
+    "tried", "use", "used", "manager", "coworker", "supervisor", "boss", "colleague", "apologized", "said",
+    "explained", "head", "buy", "keep", "kept", "can", "could", "should", "how", "why", "which",
+}
+
+
+def repeated_premise(text, recent_texts):
+    """Same key phrase as a recent post → same joke in new words (Jaccard misses these)."""
+    mine = _key_phrases(text)
+    for r in recent_texts:
+        shared = mine & _key_phrases(r)
+        if shared:
+            return sorted(shared)[0]
+    return None
 
 
 # Structural crutches the model leans on once it discovers they score well —
@@ -717,15 +746,18 @@ PUBLISH_FLOOR = 20  # best clean candidate below this → skip the slot rather t
 
 
 def generate_post(topic, mode_name, mode_cfg, use_image):
-    recent_texts     = get_recent_posts(limit=15)
+    history          = get_recent_posts(limit=40)   # ~10 days of posts: premises must not repeat
+    recent_texts     = history[:15]
     recent_openings  = get_recent_openings(recent_texts)
     overused         = detect_overused_patterns(recent_texts)
 
     prompt = UNIT7_VOICE + "\n" + mode_cfg["prompt"]
-    if recent_openings:
-        avoid = "\n".join(f'- "{o}..."' for o in recent_openings[:10])
-        prompt += (f"\n\nDO NOT reuse any of these recent openings or their exact joke — "
-                   f"pick a genuinely different angle:\n{avoid}")
+    if history:
+        avoid = "\n".join(f'- "{" ".join(t.split()[:14])}..."' for t in history)
+        prompt += (f"\n\nThese jokes were ALREADY POSTED. Do NOT reuse any of their premises, key phrases or "
+                   f"punchlines, even reworded (no second 'rent free', 'liked an old photo', 'gym membership', "
+                   f"'LinkedIn taught me' etc.) and do not start the same way. Pick a genuinely different "
+                   f"situation:\n{avoid}")
     if overused:
         prompt += ("\n\nThese structural crutches have already been used 3+ times in the last 15 posts "
                    "and now read as a formula — do NOT use them: " + ", ".join(overused))
@@ -759,6 +791,10 @@ def generate_post(topic, mode_name, mode_cfg, use_image):
                 hard_fail_reason = "fake stat"
             elif is_too_similar(text, recent_texts):
                 hard_fail_reason = "near-duplicate of a recent post"
+            elif repeated_premise(text, history):
+                hard_fail_reason = f"repeats a recent premise ('{repeated_premise(text, history)}')"
+            elif mode_cfg.get("no_work") and WORK_RX.search(text):
+                hard_fail_reason = "set at work, but this slot must be non-work"
             else:
                 hit = next((label for label in overused if matches_pattern(text, label)), None)
                 if hit:
@@ -873,12 +909,12 @@ def main():
         "STATUS":       TOPICS_STATUS,
     }
     pool = topic_map.get(mode_name, TOPICS)
-    recent = get_recent_posts(limit=4)
-    if sum(bool(WORK_RX.search(t)) for t in recent) >= 2:
+    recent = get_recent_posts(limit=2)
+    if any(WORK_RX.search(t) for t in recent):  # at most one office post in any three
         print("🗂️  recent posts are office-heavy → picking a non-work topic")
         pool = [t for t in pool if not WORK_RX.search(t)] or [t for t in TOPICS if not WORK_RX.search(t)]
         # the writer drags even non-work topics back to the office ("a lot on my plate" → manager)
-        mode_cfg = dict(mode_cfg, prompt=mode_cfg["prompt"] + "\n\nIMPORTANT: the last posts were all about work. "
+        mode_cfg = dict(mode_cfg, no_work=True, prompt=mode_cfg["prompt"] + "\n\nIMPORTANT: the last posts were all about work. "
                         "This one must NOT be set at work: no job, manager, supervisor, coworker, team, meeting or "
                         "work chat. Set it at home, in a shop, online, in an app, on the street, anywhere else.")
     topic = random.choice(pool)
