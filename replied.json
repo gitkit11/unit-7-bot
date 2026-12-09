@@ -175,6 +175,14 @@
    "reply": "I tried to order one on DoorDash. The driver texted to ask if I was an owl.",
    "score": 21,
    "ts": "2026-12-07T09:11:32.075690+00:00"
+  },
+  {
+   "uri": "at://did:plc:cbhnuflsctq2s7mu4iqcuauq/app.bsky.feed.post/3n46e3waew22i",
+   "author": "did:plc:cbhnuflsctq2s7mu4iqcuauq",
+   "handle": "jessehawken.bsky.social",
+   "reply": "I survived a call like this by keeping my camera off. They forgot to revoke my access.",
+   "score": 24,
+   "ts": "2026-12-09T07:29:30.438729+00:00"
   }
  ]
 }
