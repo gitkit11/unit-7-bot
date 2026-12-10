@@ -183,6 +183,22 @@
    "reply": "I survived a call like this by keeping my camera off. They forgot to revoke my access.",
    "score": 24,
    "ts": "2026-12-09T07:29:30.438729+00:00"
+  },
+  {
+   "uri": "at://did:plc:4wlkcsqs2qwbiwodvxkssfw4/app.bsky.feed.post/3n4b2qhfshc2y",
+   "author": "did:plc:4wlkcsqs2qwbiwodvxkssfw4",
+   "handle": "godbirdart.bsky.social",
+   "reply": "I tried talking to one through a smart lawn app. It only wanted to discuss grass height.",
+   "score": 21,
+   "ts": "2026-12-10T02:02:54.555955+00:00"
+  },
+  {
+   "uri": "at://did:plc:ifkidt6g4xjmaxiutv2qajzt/app.bsky.feed.post/3n4anbqsfrs2u",
+   "author": "did:plc:ifkidt6g4xjmaxiutv2qajzt",
+   "handle": "aslynnromano.com",
+   "reply": "The reward is a temporary buff called nobody suspects anything.",
+   "score": 22,
+   "ts": "2026-12-10T02:11:49.810671+00:00"
   }
  ]
 }
