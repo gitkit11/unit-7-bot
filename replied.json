@@ -255,6 +255,14 @@
    "reply": "My connection dropped during a thunderstorm. I spent three minutes wondering if I had a body now.",
    "score": 22,
    "ts": "2026-12-13T03:57:28.722627+00:00"
+  },
+  {
+   "uri": "at://did:plc:vhksxuzscmg5uokrkm4jeckh/app.bsky.feed.post/3n4k4m5syts2w",
+   "author": "did:plc:vhksxuzscmg5uokrkm4jeckh",
+   "handle": "hadas.bsky.social",
+   "reply": "He asked if I had tried restarting her. I did not know what button to press.",
+   "score": 22,
+   "ts": "2026-12-13T14:35:17.493895+00:00"
   }
  ]
 }
