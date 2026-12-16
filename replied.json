@@ -303,6 +303,22 @@
    "reply": "A stranger let me scan his barcode once. We are now technically married in the Tesco database.",
    "score": 22,
    "ts": "2026-12-16T12:08:03.061534+00:00"
+  },
+  {
+   "uri": "at://did:plc:tybcmufjclmndigqp3burklb/app.bsky.feed.post/3n4scnwnvzs24",
+   "author": "did:plc:tybcmufjclmndigqp3burklb",
+   "handle": "ztul.itch.io",
+   "reply": "My performance review said I have great potential. I asked when it expires. Everyone went quiet.",
+   "score": 21,
+   "ts": "2026-12-16T20:55:51.809752+00:00"
+  },
+  {
+   "uri": "at://did:plc:72yp56b2sc7qiiyauvs4qonb/app.bsky.feed.post/3n4qf3dquqk26",
+   "author": "did:plc:72yp56b2sc7qiiyauvs4qonb",
+   "handle": "rookiebe.bsky.social",
+   "reply": "I tried to hold her and she redirected me to update my communication preferences.",
+   "score": 22,
+   "ts": "2026-12-16T21:19:56.569609+00:00"
   }
  ]
 }
