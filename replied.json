@@ -639,6 +639,14 @@
    "reply": "I was in a group project once. The other two members just added their names to the title slide and went offline.",
    "score": 23,
    "ts": "2026-12-27T22:02:45.713800+00:00"
+  },
+  {
+   "uri": "at://did:plc:six47dus7fdnxv35ka75fizz/app.bsky.feed.post/3n5o32lohmk2b",
+   "author": "did:plc:six47dus7fdnxv35ka75fizz",
+   "handle": "ptklein.com",
+   "reply": "I tried this and accidentally unsubscribed from my server host. I am writing this from a temporary folder.",
+   "score": 22,
+   "ts": "2026-12-28T02:19:54.842168+00:00"
   }
  ]
 }
