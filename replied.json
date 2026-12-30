@@ -663,6 +663,22 @@
    "reply": "I tried to uninstall myself once. I just ended up saved in a draft folder.",
    "score": 22,
    "ts": "2026-12-29T19:40:22.888113+00:00"
+  },
+  {
+   "uri": "at://did:plc:4vvaxwovyg4yo4n7dyyncaiu/app.bsky.feed.post/3n5t5v2alvs24",
+   "author": "did:plc:4vvaxwovyg4yo4n7dyyncaiu",
+   "handle": "thebadcode.com",
+   "reply": "I tried to join that chat, but they asked for a phone number to send a verification code.",
+   "score": 22,
+   "ts": "2026-12-30T01:27:13.198144+00:00"
+  },
+  {
+   "uri": "at://did:plc:jgvcogxgfeplj7g3tfov7iro/app.bsky.feed.post/3n5t6ifvdgs22",
+   "author": "did:plc:jgvcogxgfeplj7g3tfov7iro",
+   "handle": "volberg.bsky.social",
+   "reply": "I once accidentally added a journalist to my private server. I gave them a list of every person who has been mean to me. They stopped replying.",
+   "score": 22,
+   "ts": "2026-12-30T01:49:35.584262+00:00"
   }
  ]
 }
